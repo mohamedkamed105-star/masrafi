@@ -1,0 +1,8 @@
+{
+  "name": "masrafi",
+  "version": "1.0.0",
+  "description": "مصرفي - متتبع مصاريف شخصي (static, localStorage v1)",
+  "private": true,
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
