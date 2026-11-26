@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>مصرفي 💰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal:#0f766e; --teal-d:#115e59; --teal-l:#ccfbf1;
+    --bg:#f0fdfa; --card:#ffffff; --ink:#134e4a; --muted:#5f7a76;
+    --red:#dc2626; --amber:#d97706;
+    --radius:18px; --shadow:0 4px 18px rgba(15,118,110,.10);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; font-family:'Cairo',system-ui,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; padding-bottom:48px}
+  header{background:linear-gradient(135deg,var(--teal),var(--teal-d)); color:#fff; padding:22px 18px 64px; text-align:center; border-radius:0 0 28px 28px; position:relative}
+  header h1{margin:0; font-size:1.7rem; font-weight:800}
+  header p{margin:4px 0 0; opacity:.85; font-size:.9rem}
+  .who{position:absolute; top:14px; inset-inline-start:14px; font-size:.8rem; display:flex; align-items:center; gap:8px}
+  .who button{border:none; background:rgba(255,255,255,.2); color:#fff; font-family:inherit; border-radius:99px; padding:4px 12px; cursor:pointer; font-size:.78rem}
+  .wrap{max-width:520px; margin:-46px auto 0; padding:0 14px}
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:14px}
+  .tabs{display:flex; background:#e6f5f2; border-radius:14px; padding:4px; gap:4px; margin-bottom:14px}
+  .tabs button{flex:1; border:none; background:transparent; font-family:inherit; font-weight:700; color:var(--muted); padding:10px; border-radius:11px; cursor:pointer; font-size:.95rem}
+  .tabs button.on{background:#fff; color:var(--teal-d); box-shadow:0 2px 8px rgba(15,118,110,.12)}
+  .month-bar{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .month-bar b{font-size:1.05rem}
+  .month-bar button{border:none; background:var(--teal-l); color:var(--teal-d); font-family:inherit; width:38px; height:38px; border-radius:12px; font-size:1.1rem; cursor:pointer; font-weight:700}
+  .stats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+  .stat{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 8px; text-align:center}
+  .stat .lbl{font-size:.75rem; color:var(--muted); font-weight:600}
+  .stat .val{font-size:1.15rem; font-weight:800; margin-top:2px}
+  .stat.spent .val{color:var(--red)}
+  .stat.left .val{color:var(--teal)}
+  .progress{height:10px; background:#e2e8f0; border-radius:99px; overflow:hidden; margin-top:12px}
+  .progress>div{height:100%; background:var(--teal); border-radius:99px; transition:width .4s}
+  .progress.over>div{background:var(--red)}
+  .hint{font-size:.78rem; color:var(--muted); text-align:center; margin-top:8px}
+  h2{font-size:1.05rem; margin:0 0 12px; display:flex; align-items:center; gap:6px}
+  label{display:block; font-size:.82rem; font-weight:600; color:var(--muted); margin:10px 0 4px}
+  input,select{width:100%; padding:12px 14px; border:1.5px solid #d7e5e2; border-radius:12px; font-family:inherit; font-size:1rem; background:#fbfefe; color:var(--ink)}
+  input:focus,select:focus{outline:none; border-color:var(--teal)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .btn{width:100%; margin-top:14px; padding:13px; border:none; border-radius:14px; background:var(--teal); color:#fff; font-family:inherit; font-size:1rem; font-weight:700; cursor:pointer}
+  .btn:active{background:var(--teal-d)}
+  .btn.ghost{background:var(--teal-l); color:var(--teal-d)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  .chip{padding:8px 14px; border-radius:99px; border:1.5px solid #d7e5e2; background:#fff; font-family:inherit; font-size:.85rem; cursor:pointer; color:var(--muted); font-weight:600}
+  .chip.on{background:var(--teal); border-color:var(--teal); color:#fff}
+  .item{display:flex; align-items:center; gap:10px; padding:11px 4px; border-bottom:1px solid #eef4f3}
+  .item:last-child{border-bottom:none}
+  .item .ic{font-size:1.25rem}
+  .item .info{flex:1; min-width:0}
+  .item .name{font-weight:700; font-size:.95rem}
+  .item .sub{font-size:.75rem; color:var(--muted)}
+  .item .amt{font-weight:800; color:var(--red); white-space:nowrap}
+  .item .del{border:none; background:none; color:#c3d4d1; font-size:1.05rem; cursor:pointer; padding:4px}
+  .empty{text-align:center; color:var(--muted); font-size:.88rem; padding:18px 0}
+  .cat-row{display:flex; align-items:center; gap:10px; margin:9px 0}
+  .cat-row .cname{width:88px; font-size:.85rem; font-weight:600}
+  .cat-row .bar{flex:1; height:8px; background:#e2e8f0; border-radius:99px; overflow:hidden}
+  .cat-row .bar>div{height:100%; background:var(--teal); border-radius:99px}
+  .cat-row .camt{width:76px; text-align:left; font-size:.82rem; font-weight:700; color:var(--muted)}
+  .plan .amt{color:var(--amber)}
+  .check{width:26px; height:26px; border-radius:8px; border:2px solid #d7e5e2; background:#fff; cursor:pointer; flex-shrink:0; font-size:.9rem; line-height:1; color:#fff}
+  .check.done{background:var(--teal); border-color:var(--teal)}
+  .toast{position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:10px 22px; border-radius:99px; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .3s; z-index:9}
+  .toast.show{opacity:1}
+  .auth-card{margin-top:0}
+  .auth-card h2{justify-content:center; font-size:1.2rem}
+  .auth-switch{text-align:center; font-size:.88rem; color:var(--muted); margin-top:12px}
+  .auth-switch a{color:var(--teal); font-weight:700; cursor:pointer}
+  .err{background:#fee2e2; color:#991b1b; border-radius:12px; padding:10px 14px; font-size:.85rem; margin-top:12px; display:none}
+  .ybar{display:flex; align-items:flex-end; gap:6px; height:120px; margin-top:16px}
+  .ybar .col{flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end}
+  .ybar .col .b{width:100%; max-width:34px; background:var(--teal-l); border-radius:6px 6px 0 0; position:relative}
+  .ybar .col .b>div{position:absolute; bottom:0; width:100%; background:var(--teal); border-radius:6px 6px 0 0}
+  .ybar .col .t{font-size:.65rem; color:var(--muted)}
+  .hidden{display:none !important}
+  .day-total{text-align:center; font-size:1.3rem; font-weight:800; color:var(--red)}
+</style>
+</head>
+<body>
+<header>
+  <div class="who hidden" id="whoBox"><span id="whoName"></span><button id="logoutBtn">خروج</button></div>
+  <h1>💰 مصرفي</h1>
+  <p>اعرف فلوسك راحت فين وفاضل منها كام</p>
+</header>
+
+<!-- ====== AUTH ====== -->
+<div class="wrap hidden" id="authWrap">
+  <div class="card auth-card">
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <label>اسم المستخدم</label>
+    <input id="authUser" type="text" autocomplete="username" placeholder="مثال: mohamed123">
+    <label>كلمة السر</label>
+    <input id="authPass" type="password" autocomplete="current-password" placeholder="••••••">
+    <div class="err" id="authErr"></div>
+    <button class="btn" id="authGo">دخول</button>
+    <div class="auth-switch" id="authSwitch">أول مرة هنا؟ <a id="authToggle">اعمل حساب جديد</a></div>
+  </div>
+</div>
+
+<!-- ====== APP ====== -->
+<div class="wrap hidden" id="appWrap">
+  <div class="tabs">
+    <button data-view="day">📆 يوم</button>
+    <button data-view="month" class="on">🗓️ شهر</button>
+    <button data-view="year">📅 سنة</button>
+  </div>
+
+  <!-- MONTH VIEW -->
+  <div id="view-month">
+    <div class="card month-bar">
+      <button id="prevM" aria-label="الشهر اللي فات">‹</button>
+      <b id="monthName"></b>
+      <button id="nextM" aria-label="الشهر الجاي">›</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">الفلوس اللي معاك</div><div class="val" id="vBudget">0</div></div>
+      <div class="stat spent"><div class="lbl">اتصرف</div><div class="val" id="vSpent">0</div></div>
+      <div class="stat left"><div class="lbl">المتبقي</div><div class="val" id="vLeft">0</div></div>
+    </div>
+    <div class="card" style="padding:12px 18px">
+      <div class="progress" id="pbar"><div id="pfill" style="width:0%"></div></div>
+      <div class="hint" id="phint"></div>
+    </div>
+    <div class="card">
+      <h2>✏️ الفلوس اللي معاك الشهر ده</h2>
+      <div class="row2">
+        <input id="budgetInput" type="number" inputmode="decimal" min="0" step="any" placeholder="مثال: 5000">
+        <button class="btn ghost" style="margin-top:0" id="saveBudget">حفظ</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>🧾 سجّل حاجة اشتريتها</h2>
+      <label>اسم الحاجة</label>
+      <input id="expName" type="text" placeholder="مثال: فطار، مواصلات، شاحن..." autocomplete="off">
+      <div class="row2">
+        <div>
+          <label>المبلغ (جنيه)</label>
+          <input id="expAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        </div>
+        <div>
+          <label>اليوم</label>
+          <input id="expDate" type="date">
+        </div>
+      </div>
+      <label>الفئة</label>
+      <div class="chips" id="catChips"></div>
+      <button class="btn" id="addExp">إضافة المصروف</button>
+    </div>
+    <div class="card">
+      <h2>📊 فلوسك راحت فين</h2>
+      <div id="catBreak"></div>
+    </div>
+    <div class="card">
+      <h2>🗓️ مصاريف الشهر</h2>
+      <div id="expList"></div>
+    </div>
+    <div class="card plan">
+      <h2>📝 ناوي تصرف على إيه؟</h2>
+      <label>اسم الحاجة اللي ناوي تشتريها</label>
+      <input id="planName" type="text" placeholder="مثال: كتاب، هدية، اشتراك نت..." autocomplete="off">
+      <div class="row2">
+        <div>
+          <label>المبلغ المتوقع</label>
+          <input id="planAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+        </div>
+        <div style="display:flex; align-items:flex-end">
+          <button class="btn ghost" style="margin-top:0" id="addPlan">أضِف للخطة</button>
+        </div>
+      </div>
+      <div id="planList" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+  <!-- DAY VIEW -->
+  <div id="view-day" class="hidden">
+    <div class="card">
+      <h2>📆 اختار اليوم</h2>
+      <input id="dayPick" type="date">
+    </div>
+    <div class="card">
+      <h2 id="dayTitle">مصاريف اليوم</h2>
+      <div class="day-total" id="dayTotal"></div>
+      <div id="dayList"></div>
+    </div>
+  </div>
+
+  <!-- YEAR VIEW -->
+  <div id="view-year" class="hidden">
+    <div class="card month-bar">
+      <button id="prevY" aria-label="السنة اللي فاتت">‹</button>
+      <b id="yearName"></b>
+      <button id="nextY" aria-label="السنة الجاية">›</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">ميزانية السنة</div><div class="val" id="yBudget">0</div></div>
+      <div class="stat spent"><div class="lbl">اتصرف في السنة</div><div class="val" id="ySpent">0</div></div>
+      <div class="stat left"><div class="lbl">عدد المصاريف</div><div class="val" id="yCount">0</div></div>
+    </div>
+    <div class="card">
+      <h2>📈 مصروف كل شهر</h2>
+      <div class="ybar" id="yBars"></div>
+    </div>
+    <div class="card">
+      <h2>📊 فلوس السنة راحت فين</h2>
+      <div id="yCats"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATS = [
+  {id:'food',  name:'أكل وشرب', icon:'🍔'},
+  {id:'trans', name:'مواصلات',  icon:'🚌'},
+  {id:'shop',  name:'تسوق',     icon:'🛍️'},
+  {id:'bills', name:'فواتير',   icon:'🧾'},
+  {id:'fun',   name:'ترفيه',    icon:'🎮'},
+  {id:'study', name:'مذاكرة',   icon:'📚'},
+  {id:'other', name:'أخرى',     icon:'📦'},
+];
+const AR_MONTHS = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const AR_MONTHS_SHORT = ['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const arNum = n => (Math.round(n*100)/100).toLocaleString('ar-EG',{maximumFractionDigits:2});
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const catOf = id => CATS.find(c=>c.id===id) || CATS[CATS.length-1];
+const todayStr = () => new Date().toISOString().slice(0,10);
+
+let view = new Date(); view.setDate(1);
+let yearView = view.getFullYear();
+let selCat = 'food';
+let monthData = {budget:0, expenses:[], plans:[]};
+const mk = () => view.getFullYear() + '-' + String(view.getMonth()+1).padStart(2,'0');
+
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+async function api(path, method, body){
+  const r = await fetch(path, {
+    method: method || 'GET',
+    headers: body ? {'Content-Type':'application/json'} : undefined,
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const j = await r.json().catch(()=>({}));
+  if(r.status === 401 && path !== '/api/login' && path !== '/api/signup'){ showAuth(); throw new Error(j.error||'auth'); }
+  if(!r.ok) throw new Error(j.error || 'حصلت مشكلة');
+  return j;
+}
+
+/* ---------- auth ---------- */
+let authMode = 'login';
+function showAuth(){ $('authWrap').classList.remove('hidden'); $('appWrap').classList.add('hidden'); $('whoBox').classList.add('hidden'); }
+function showApp(name){
+  $('authWrap').classList.add('hidden'); $('appWrap').classList.remove('hidden');
+  $('whoBox').classList.remove('hidden'); $('whoName').textContent = '👤 ' + name;
+  loadMonth(); loadYear();
+}
+function setAuthMode(mode){
+  authMode = mode;
+  $('authTitle').textContent = mode==='login' ? 'تسجيل الدخول' : 'حساب جديد';
+  $('authGo').textContent = mode==='login' ? 'دخول' : 'إنشاء الحساب';
+  $('authErr').style.display = 'none';
+  $('authSwitch').innerHTML = mode==='login'
+    ? 'أول مرة هنا؟ <a id="authToggle">اعمل حساب جديد</a>'
+    : 'عندك حساب؟ <a id="authToggle">سجّل دخول</a>';
+  $('authToggle').onclick = ()=> setAuthMode(authMode==='login' ? 'signup' : 'login');
+}
+$('authToggle').onclick = ()=> setAuthMode('signup');
+$('authGo').onclick = async ()=>{
+  const username = $('authUser').value.trim(), password = $('authPass').value;
+  try{
+    const j = await api('/api/' + authMode, 'POST', {username, password});
+    toast(authMode==='signup' ? 'اتعمل حسابك 🎉' : 'أهلًا بيك 👋');
+    showApp(j.username);
+  }catch(e){
+    const el = $('authErr'); el.textContent = e.message; el.style.display='block';
+  }
+};
+$('authPass').addEventListener('keydown', e=>{ if(e.key==='Enter') $('authGo').click(); });
+$('logoutBtn').onclick = async ()=>{ await api('/api/logout','POST'); location.reload(); };
+
+/* ---------- month view ---------- */
+async function loadMonth(){
+  monthData = await api('/api/month?m=' + mk());
+  renderMonth();
+}
+function renderMonth(){
+  const d = monthData;
+  $('monthName').textContent = AR_MONTHS[view.getMonth()] + ' ' + view.getFullYear();
+  $('budgetInput').value = d.budget || '';
+  const spent = d.expenses.reduce((s,e)=>s+e.amt,0);
+  const left = d.budget - spent;
+  $('vBudget').textContent = arNum(d.budget);
+  $('vSpent').textContent = arNum(spent);
+  $('vLeft').textContent = arNum(left);
+  const pct = d.budget>0 ? Math.min(spent/d.budget*100,100) : (spent>0?100:0);
+  $('pfill').style.width = pct + '%';
+  $('pbar').classList.toggle('over', d.budget>0 && spent>d.budget);
+  $('phint').textContent =
+    d.budget<=0 ? 'اكتب الفلوس اللي معاك فوق عشان تحسب نسبتك' :
+    spent>d.budget ? 'خلاص عدّيت ميزانيتك بـ ' + arNum(spent-d.budget) + ' جنيه ⚠️' :
+    'صرفت ' + arNum(pct) + '٪ من فلوسك';
+
+  const byCat = {};
+  d.expenses.forEach(e=>{ byCat[e.cat]=(byCat[e.cat]||0)+e.amt; });
+  const entries = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const max = entries.length ? entries[0][1] : 1;
+  $('catBreak').innerHTML = entries.length
+    ? entries.map(([cid,v])=>{ const c = catOf(cid);
+        return `<div class="cat-row"><div class="cname">${c.icon} ${c.name}</div>
+          <div class="bar"><div style="width:${v/max*100}%"></div></div>
+          <div class="camt">${arNum(v)} ج</div></div>`; }).join('')
+    : '<div class="empty">لسه مفيش مصاريف الشهر ده</div>';
+
+  const sorted = [...d.expenses].sort((a,b)=> b.date.localeCompare(a.date) || b.ts-a.ts);
+  $('expList').innerHTML = sorted.length
+    ? sorted.map(e=>{ const c = catOf(e.cat);
+        const day = new Date(e.date+'T00:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+        return `<div class="item"><span class="ic">${c.icon}</span>
+          <div class="info"><div class="name">${esc(e.name)}</div><div class="sub">${c.name} · ${day}</div></div>
+          <span class="amt">${arNum(e.amt)} ج</span>
+          <button class="del" data-id="${e.id}" title="مسح">🗑️</button></div>`; }).join('')
+    : '<div class="empty">مفيش حاجة متسجلة. ابدأ ضيف أول مصروف 👆</div>';
+
+  $('planList').innerHTML = d.plans.length
+    ? d.plans.map(p=>`<div class="item">
+        <button class="check ${p.done?'done':''}" data-pid="${p.id}" title="اتصرفت">${p.done?'✓':''}</button>
+        <div class="info"><div class="name" style="${p.done?'text-decoration:line-through;opacity:.6':''}">${esc(p.name)}</div>
+        <div class="sub">${p.done?'اتصرفت ✓':'ناوي أصرفها'}</div></div>
+        <span class="amt">${arNum(p.amt)} ج</span>
+        <button class="del" data-pdel="${p.id}" title="مسح">🗑️</button></div>`).join('')
+    : '<div class="empty">اكتب الحاجات اللي ناوي تصرف عليها عشان متنساهاش</div>';
+
+  renderDay();
+}
+
+$('saveBudget').onclick = async ()=>{
+  const v = parseFloat($('budgetInput').value);
+  await api('/api/budget','POST',{m:mk(), budget:isNaN(v)||v<0?0:v});
+  await loadMonth(); toast('اتحفظت ✅');
+};
+$('addExp').onclick = async ()=>{
+  const name = $('expName').value.trim();
+  const amt = parseFloat($('expAmt').value);
+  const date = $('expDate').value;
+  if(!name) return toast('اكتب اسم الحاجة الأول ✍️');
+  if(isNaN(amt)||amt<=0) return toast('اكتب مبلغ صحيح');
+  if(!date) return toast('اختار اليوم');
+  if(date.slice(0,7) !== mk()){
+    view = new Date(date+'T00:00:00'); view.setDate(1);
+  }
+  try{
+    await api('/api/expense','POST',{m:date.slice(0,7), name, amt, cat:selCat, date});
+    $('expName').value=''; $('expAmt').value='';
+    await loadMonth(); toast('اتسجلت ✅');
+  }catch(e){ toast(e.message); }
+};
+$('expList').addEventListener('click', async e=>{
+  const b = e.target.closest('[data-id]'); if(!b) return;
+  await api('/api/expense','DELETE',{m:mk(), id:Number(b.dataset.id)});
+  await loadMonth();
+});
+$('addPlan').onclick = async ()=>{
+  const name = $('planName').value.trim();
+  const amt = parseFloat($('planAmt').value);
+  if(!name) return toast('اكتب اسم الحاجة الأول ✍️');
+  await api('/api/plan','POST',{m:mk(), name, amt:isNaN(amt)?0:amt});
+  $('planName').value=''; $('planAmt').value='';
+  await loadMonth(); toast('اتضافت لخطتك 📝');
+};
+$('planList').addEventListener('click', async e=>{
+  const del = e.target.closest('[data-pdel]');
+  const tog = e.target.closest('[data-pid]');
+  if(del){ await api('/api/plan','DELETE',{m:mk(), id:Number(del.dataset.pdel)}); await loadMonth(); return; }
+  if(tog){
+    const p = monthData.plans.find(x=>x.id==tog.dataset.pid); if(!p) return;
+    const today = todayStr();
+    const convert = !p.done && p.amt>0 && today.slice(0,7)===mk();
+    await api('/api/plan','PUT',{m:mk(), id:p.id, done:!p.done, convert, date:today});
+    if(convert) toast('اتسجلت في المصاريف ✅');
+    await loadMonth();
+  }
+});
+$('prevM').onclick = async ()=>{ view.setMonth(view.getMonth()-1); await loadMonth(); };
+$('nextM').onclick = async ()=>{ view.setMonth(view.getMonth()+1); await loadMonth(); };
+
+/* ---------- day view ---------- */
+async function renderDay(){
+  const date = $('dayPick').value || todayStr();
+  $('dayPick').value = date;
+  const m = date.slice(0,7);
+  let d = monthData;
+  if(m !== mk()){
+    d = await api('/api/month?m=' + m);
+  }
+  const dayExp = d.expenses.filter(e=>e.date===date).sort((a,b)=>b.ts-a.ts);
+  const dt = new Date(date+'T00:00:00');
+  $('dayTitle').textContent = dt.toLocaleDateString('ar-EG',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  const total = dayExp.reduce((s,e)=>s+e.amt,0);
+  $('dayTotal').textContent = total>0 ? arNum(total) + ' جنيه' : '';
+  $('dayList').innerHTML = dayExp.length
+    ? dayExp.map(e=>{ const c = catOf(e.cat);
+        return `<div class="item"><span class="ic">${c.icon}</span>
+          <div class="info"><div class="name">${esc(e.name)}</div><div class="sub">${c.name}</div></div>
+          <span class="amt">${arNum(e.amt)} ج</span></div>`; }).join('')
+    : '<div class="empty">مفيش مصاريف في اليوم ده 🎉</div>';
+}
+$('dayPick').addEventListener('change', renderDay);
+
+/* ---------- year view ---------- */
+async function loadYear(){
+  const j = await api('/api/year?y=' + yearView);
+  $('yearName').textContent = String(yearView);
+  const ms = j.months;
+  const tB = ms.reduce((s,x)=>s+x.budget,0);
+  const tS = ms.reduce((s,x)=>s+x.spent,0);
+  const tC = ms.reduce((s,x)=>s+x.count,0);
+  $('yBudget').textContent = arNum(tB);
+  $('ySpent').textContent = arNum(tS);
+  $('yCount').textContent = arNum(tC);
+  const max = Math.max(...ms.map(x=>x.spent), 1);
+  $('yBars').innerHTML = ms.map((x,i)=>
+    `<div class="col"><div class="b" style="flex:1"><div style="height:${x.spent/max*100}%"></div></div>
+     <div class="t">${AR_MONTHS_SHORT[i]}</div></div>`).join('');
+  const byCat = {};
+  ms.forEach(x=>Object.entries(x.byCat).forEach(([cid,v])=>{ byCat[cid]=(byCat[cid]||0)+v; }));
+  const entries = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const cmax = entries.length ? entries[0][1] : 1;
+  $('yCats').innerHTML = entries.length
+    ? entries.map(([cid,v])=>{ const c = catOf(cid);
+        return `<div class="cat-row"><div class="cname">${c.icon} ${c.name}</div>
+          <div class="bar"><div style="width:${v/cmax*100}%"></div></div>
+          <div class="camt">${arNum(v)} ج</div></div>`; }).join('')
+    : '<div class="empty">لسه مفيش مصاريف السنة دي</div>';
+}
+$('prevY').onclick = async ()=>{ yearView--; await loadYear(); };
+$('nextY').onclick = async ()=>{ yearView++; await loadYear(); };
+
+/* ---------- tabs & chips ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x===b));
+    ['day','month','year'].forEach(v=>$('view-'+v).classList.toggle('hidden', v!==b.dataset.view));
+    if(b.dataset.view==='day') renderDay();
+    if(b.dataset.view==='year') loadYear();
+  };
+});
+const chipsEl = $('catChips');
+chipsEl.innerHTML = CATS.map(c=>`<button class="chip ${c.id===selCat?'on':''}" data-cat="${c.id}">${c.icon} ${c.name}</button>`).join('');
+chipsEl.addEventListener('click', e=>{
+  const b = e.target.closest('[data-cat]'); if(!b) return;
+  selCat = b.dataset.cat;
+  chipsEl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on', x.dataset.cat===selCat));
+});
+
+/* ---------- boot ---------- */
+$('expDate').value = todayStr();
+$('dayPick').value = todayStr();
+(async ()=>{
+  const me = await api('/api/me');
+  if(me.username) showApp(me.username); else showAuth();
+})();
+</script>
+</body>
+</html>
